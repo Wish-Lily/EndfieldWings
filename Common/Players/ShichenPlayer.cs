@@ -83,6 +83,28 @@ namespace EndfieldWings.Common.Players
 			return false;
 		}
 
+		public override void PostUpdateBuffs()
+		{
+			// 寅诗壶：特殊负面（药水病 / 窒息 / 微光 / 模组负面）持续时间减半
+			if (!HasYinShiPot()) {
+				return;
+			}
+
+			int count = Math.Min(Player.buffType.Length, Player.buffTime.Length);
+			for (int i = 0; i < count; i++) {
+				int type = Player.buffType[i];
+				if (type <= 0) {
+					continue;
+				}
+
+				bool special = type == BuffID.PotionSickness || type == BuffID.Suffocation
+					|| type == BuffID.Shimmer || type >= BuffID.Count;
+				if (special && Player.buffTime[i] > 1) {
+					Player.buffTime[i]--;
+				}
+			}
+		}
+
 		public override void PostUpdateEquips()
 		{
 			if (SmallHitbox) {
