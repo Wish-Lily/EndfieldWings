@@ -56,9 +56,7 @@ namespace EndfieldWings.Content.Items.Accessories
 		public override void UpdateAccessory(Player player, bool hideVisual)
 		{
 			// 告诉飞行控制器：本帧装备了祀岁翼
-			SiWingsPlayer wings = player.GetModPlayer<SiWingsPlayer>();
-			wings.WingsEquipped = true;
-			wings.SiWingsSlot = Item.wingSlot;
+			player.GetModPlayer<SiWingsPlayer>().WingsEquipped = true;
 
 			// ===== 数值加成（待定，先放一组占位值）=====
 			player.GetDamage(DamageClass.Generic) += 0.08f; // 全伤害 +8%
