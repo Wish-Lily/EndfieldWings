@@ -33,6 +33,9 @@ namespace EndfieldWings.Common.Players
 		/// <summary>本帧是否装备了祀岁翼，由饰品在 UpdateAccessory 里置位。</summary>
 		public bool WingsEquipped;
 
+		/// <summary>祀岁翼的飞行是否生效（没有其他翅膀时成立）。</summary>
+		public bool SiWingsFlightActive;
+
 		/// <summary>合并 HUD 的位置（-1 表示默认位置）。</summary>
 		public float HudX = -1f;
 		public float HudY = -1f;
@@ -66,6 +69,54 @@ namespace EndfieldWings.Common.Players
 		public override void ResetEffects()
 		{
 			WingsEquipped = false;
+			SiWingsFlightActive = false;
+		}
+
+		/// <summary>
+		/// 祀岁翼可以和其他翅膀共存，但飞行只交给其中一个：
+		/// 只要身上还有别的翅膀，就由那个翅膀生效，祀岁翼不接管飞行。
+		/// </summary>
+		public override void PostUpdateEquips()
+		{
+			SiWingsFlightActive = false;
+
+			if (!WingsEquipped) {
+				return;
+			}
+
+			int siType = ModContent.ItemType<Content.Items.Accessories.SiWings>();
+			int otherWing = 0;
+
+			// 3..9 是原版饰品槽
+			int last = System.Math.Min(10, Player.armor.Length);
+			for (int i = 3; i < last; i++) {
+				Item item = Player.armor[i];
+				if (item == null || item.IsAir || item.wingSlot <= 0 || item.type == siType) {
+					continue;
+				}
+
+				otherWing = item.wingSlot;
+				break;
+			}
+
+			if (otherWing > 0) {
+				// 让原版使用另一个翅膀的数值与外观
+				Player.wings = otherWing;
+				Player.wingsLogic = otherWing;
+
+				var stats = ArmorIDs.Wing.Sets.Stats;
+				if (otherWing < stats.Length) {
+					Player.wingTimeMax = stats[otherWing].FlyTime;
+					if (Player.wingTime > Player.wingTimeMax) {
+						Player.wingTime = Player.wingTimeMax;
+					}
+				}
+
+				return;
+			}
+
+			// 没有其他翅膀：祀岁翼自己飞
+			SiWingsFlightActive = true;
 		}
 
 		public override void PreUpdateMovement()
@@ -77,7 +128,7 @@ namespace EndfieldWings.Common.Players
 				return;
 			}
 
-			if (!WingsEquipped || p.mount.Active || p.dead) {
+			if (!SiWingsFlightActive || p.mount.Active || p.dead) {
 				HoverEngaged = false;
 				_prevJump = p.controlJump;
 				return;

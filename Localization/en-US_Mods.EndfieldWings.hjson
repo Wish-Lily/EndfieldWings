@@ -22,6 +22,10 @@ Mods: {
 					· +5% critical chance
 					· +2% damage reduction
 
+					Can be equipped alongside other wings
+					When another wing is equipped, flight is handled by that wing
+					This accessory keeps only its stat bonuses
+
 					Press O to open the authority wheel
 					"Rivers embroider spring, mountains lock autumn dusk; old dreams end, all things renew."
 					'''
