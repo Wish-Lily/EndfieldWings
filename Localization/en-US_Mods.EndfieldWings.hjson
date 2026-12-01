@@ -5,10 +5,26 @@ Mods: {
 				DisplayName: Si-Sui Wings
 				Tooltip: '''
 					Unlimited flight
-					Double-tap jump in midair to switch modes
-					Cruise: hold jump to climb, hold jump + DOWN to hover
-					Hover: stays in place, responds instantly to input
-					Authority wheel appears at the bottom right when equipped
+					Double-tap jump in midair to switch Cruise / Hover
+
+					Cruise
+					· Hold jump to accelerate upward
+					· Jump + DOWN to hover
+					· Horizontal movement keeps momentum
+
+					Hover
+					· Stays in place; releasing keys stops instantly
+					· Instant direction change, no inertia
+					· Hold UP / DOWN to rise or descend
+
+					Bonuses
+					· +8% all damage
+					· +5% critical chance
+					· +2% damage reduction
+
+					Can be equipped alongside other wings
+					Only the wing in the earliest accessory slot takes effect
+					Press O to open the authority wheel
 					"Rivers embroider spring, mountains lock autumn dusk; old dreams end, all things renew."
 					'''
 			}
@@ -16,7 +32,7 @@ Mods: {
 				DisplayName: Zi-Wu Sword
 				Tooltip: '''
 					20% chance to ignore defense
-					One of the Twelve Seals · Zi hour
+					One of the Twelve Authority Relics · Zi hour
 					"Inscribe: one strike breaks valor; those who enter shall cower and retreat."
 					'''
 			}
@@ -25,7 +41,7 @@ Mods: {
 				Tooltip: '''
 					Immune to fall, lava and drowning damage
 					50% off NPC shop purchases
-					One of the Twelve Seals · Wu hour
+					One of the Twelve Authority Relics · Wu hour
 					"Inscribe: seven long silks gather wealth; those who enter shall lose count of coin."
 					'''
 			}
@@ -33,7 +49,7 @@ Mods: {
 				DisplayName: Wei-Jian Ruler
 				Tooltip: '''
 					Your damage counts as both melee and magic
-					One of the Twelve Seals · Wei hour
+					One of the Twelve Authority Relics · Wei hour
 					"Inscribe: eight crafts hide treasures; those who enter shall linger and not return."
 					'''
 			}
@@ -41,7 +57,7 @@ Mods: {
 				DisplayName: Shen-Zhu Wheel
 				Tooltip: '''
 					Counts as being at every crafting station while equipped
-					One of the Twelve Seals · Shen hour
+					One of the Twelve Authority Relics · Shen hour
 					"Inscribe: nine forgings melt metal; those who enter shall witness its wonder."
 					'''
 			}
@@ -49,7 +65,7 @@ Mods: {
 				DisplayName: Hai-Shi Stove
 				Tooltip: '''
 					Regenerate 0.5% of max life per second
-					One of the Twelve Seals · Hai hour
+					One of the Twelve Authority Relics · Hai hour
 					"Inscribe: twelve dishes call to the table; those who enter shall feed their kin."
 					'''
 			}
@@ -58,7 +74,7 @@ Mods: {
 				Tooltip: '''
 					Immune to normal debuffs
 					Special debuffs last half as long
-					One of the Twelve Seals · Yin hour
+					One of the Twelve Authority Relics · Yin hour
 					"Inscribe: three white days of freedom; those who enter shall think unhuman thoughts."
 					'''
 			}
@@ -66,7 +82,7 @@ Mods: {
 				DisplayName: Chou-Mou Chess
 				Tooltip: '''
 					20% chance to dodge incoming hits
-					One of the Twelve Seals · Chou hour
+					One of the Twelve Authority Relics · Chou hour
 					"Inscribe: two thoughts count eight directions; those who enter shall lose their steps."
 					'''
 			}
@@ -74,7 +90,7 @@ Mods: {
 				DisplayName: Mao-Lv Bell
 				Tooltip: '''
 					Hitbox reduced by one third
-					One of the Twelve Seals · Mao hour
+					One of the Twelve Authority Relics · Mao hour
 					"Inscribe: four heavenly tones spread the law; those who enter shall find no escape from rules."
 					'''
 			}
@@ -83,7 +99,7 @@ Mods: {
 				Tooltip: '''
 					Survive one lethal hit: heal 25% of max life
 					600 second cooldown
-					One of the Twelve Seals · Chen hour
+					One of the Twelve Authority Relics · Chen hour
 					"Inscribe: five teachings dispel confusion; those who enter shall not tell ■■."
 					'''
 			}
@@ -92,7 +108,7 @@ Mods: {
 				Tooltip: '''
 					Hits plant a Seed on the target (max 2)
 					Once stacked: blooms after 5s for 60% of stored damage, heals 3%
-					One of the Twelve Seals · Si hour
+					One of the Twelve Authority Relics · Si hour
 					"Inscribe: six grains, rich harvest; those who enter shall eat plain and often."
 					'''
 			}
@@ -100,7 +116,7 @@ Mods: {
 				DisplayName: You-Liao Scale
 				Tooltip: '''
 					Attacks deal extra 0.5% of the target's max life
-					One of the Twelve Seals · You hour
+					One of the Twelve Authority Relics · You hour
 					"Inscribe: ten palms soothe wounds; those who enter shall sleep away harm."
 					'''
 			}
@@ -109,7 +125,7 @@ Mods: {
 				Tooltip: '''
 					Opens the Scroll Space (a large bag)
 					Items stay inside when unequipped
-					One of the Twelve Seals · Xu hour
+					One of the Twelve Authority Relics · Xu hour
 					"Inscribe: eleven scrolls bloom; those who enter shall praise every charm."
 					'''
 			}

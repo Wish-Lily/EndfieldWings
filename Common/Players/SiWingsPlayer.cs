@@ -1,5 +1,6 @@
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
@@ -32,6 +33,12 @@ namespace EndfieldWings.Common.Players
 
 		/// <summary>本帧是否装备了祀岁翼，由饰品在 UpdateAccessory 里置位。</summary>
 		public bool WingsEquipped;
+
+		/// <summary>祀岁翼对应的翅膀槽位，由饰品写入。</summary>
+		public int SiWingsSlot = -1;
+
+		/// <summary>就绪的翅膀里，祀岁翼是否位于最靠前的饰品槽。</summary>
+		public bool SiWingsActive;
 
 		/// <summary>合并 HUD 的位置（-1 表示默认位置）。</summary>
 		public float HudX = -1f;
@@ -66,6 +73,58 @@ namespace EndfieldWings.Common.Players
 		public override void ResetEffects()
 		{
 			WingsEquipped = false;
+			SiWingsSlot = -1;
+		}
+
+		/// <summary>
+		/// 多个翅膀同时装备时，只有最靠前（饰品槽索引最小）的那个生效。
+		/// 原版默认会被后装备的翅膀覆盖，这里按槽位顺序强制指回靠前的翅膀。
+		/// </summary>
+		public override void PostUpdateEquips()
+		{
+			SiWingsActive = false;
+
+			if (!WingsEquipped || SiWingsSlot <= 0) {
+				return;
+			}
+
+			int firstIndex = int.MaxValue;
+			int firstWing = 0;
+			bool firstIsSi = false;
+			int siType = ModContent.ItemType<Content.Items.Accessories.SiWings>();
+
+			// 3..9 是原版饰品槽，数字越小越靠前
+			int last = System.Math.Min(10, Player.armor.Length);
+			for (int i = 3; i < last; i++) {
+				Item item = Player.armor[i];
+				if (item == null || item.IsAir || item.wingSlot <= 0) {
+					continue;
+				}
+
+				if (i < firstIndex) {
+					firstIndex = i;
+					firstWing = item.wingSlot;
+					firstIsSi = item.type == siType;
+				}
+			}
+
+			if (firstIndex == int.MaxValue) {
+				return;
+			}
+
+			// 让原版使用靠前那个翅膀的数值与外观
+			Player.wings = firstWing;
+			Player.wingsLogic = firstWing;
+			SiWingsActive = firstIsSi;
+
+			// 原版的飞行时长可能已按后装备的翅膀算过，这里按真正生效的翅膀重算
+			var stats = ArmorIDs.Wing.Sets.Stats;
+			if (firstWing >= 0 && firstWing < stats.Length) {
+				Player.wingTimeMax = stats[firstWing].FlyTime;
+				if (Player.wingTime > Player.wingTimeMax) {
+					Player.wingTime = Player.wingTimeMax;
+				}
+			}
 		}
 
 		public override void PreUpdateMovement()
@@ -77,7 +136,7 @@ namespace EndfieldWings.Common.Players
 				return;
 			}
 
-			if (!WingsEquipped || p.mount.Active || p.dead) {
+			if (!SiWingsActive || p.mount.Active || p.dead) {
 				HoverEngaged = false;
 				_prevJump = p.controlJump;
 				return;
