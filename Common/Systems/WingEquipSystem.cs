@@ -22,13 +22,16 @@ namespace EndfieldWings.Common.Systems
 				MethodInfo method = typeof(ItemSlot).GetMethod("CanEquipBothAccessories",
 					BindingFlags.Public | BindingFlags.Static);
 				if (method == null) {
+					Mod.Logger.Warn("WingEquipSystem: ItemSlot.CanEquipBothAccessories not found");
 					return;
 				}
 
 				equipHook = new Hook(method, new Func<Item, Item, bool, bool>(AllowSiWings));
+				Mod.Logger.Info("WingEquipSystem: detour installed");
 			}
-			catch {
+			catch (Exception e) {
 				equipHook = null;
+				Mod.Logger.Warn($"WingEquipSystem: detour failed: {e}");
 			}
 		}
 
