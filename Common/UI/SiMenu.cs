@@ -9,19 +9,6 @@ namespace EndfieldWings.Common.UI
 	/// <summary>主界面主题：祀的宣传图 + 《花祀时》。</summary>
 	public class SiMenu : ModMenu
 	{
-		public override void SetStaticDefaults()
-		{
-			// 让主界面默认选中本主题：直接改 tML 记录的「上次选择的菜单」。
-			// 反射失败也不影响手动切换。
-			try {
-				var field = typeof(MenuLoader).GetField("LastSelectedModMenu",
-					System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Static);
-				field?.SetValue(null, FullName);
-			}
-			catch {
-			}
-		}
-
 		public override string DisplayName => "祀岁翼 · 花祀时";
 
 		public override int Music {
