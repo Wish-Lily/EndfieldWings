@@ -41,6 +41,53 @@ namespace EndfieldWings.Content.Items.Accessories
 			Item.SetNameOverride("祀岁翼");
 		}
 
+		/// <summary>右键交互：把祀岁翼装进空的饰品槽。</summary>
+		public override bool CanRightClick()
+		{
+			return true;
+		}
+
+		public override void RightClick(Player player)
+		{
+			if (player == null || !player.active || player.whoAmI != Main.myPlayer) {
+				return;
+			}
+
+			// 已经戴着就不再处理
+			int last = System.Math.Min(10, player.armor.Length);
+			for (int i = 3; i < last; i++) {
+				if (player.armor[i].type == Type) {
+					return;
+				}
+			}
+
+			int target = -1;
+			for (int i = 3; i < last; i++) {
+				if (!player.armor[i].IsAir) {
+					continue;
+				}
+
+				if (!player.IsItemSlotUnlockedAndUsable(i)) {
+					continue;
+				}
+
+				target = i;
+				break;
+			}
+
+			if (target < 0) {
+				return;
+			}
+
+			player.armor[target] = Item.Clone();
+			player.armor[target].stack = 1;
+
+			Item.stack--;
+			if (Item.stack <= 0) {
+				Item.TurnToAir();
+			}
+		}
+
 		/// <summary>名字颜色随时间循环变化。</summary>
 		public override void ModifyTooltips(System.Collections.Generic.List<TooltipLine> tooltips)
 		{
