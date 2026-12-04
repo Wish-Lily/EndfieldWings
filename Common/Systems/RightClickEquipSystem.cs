@@ -8,10 +8,9 @@ using Terraria.UI;
 namespace EndfieldWings.Common.Systems
 {
 	/// <summary>
-	/// 只接管“右键装备”这一个动作：
-	/// 当目标是祀岁翼，或已戴着祀岁翼再右键其他翅膀时，直接放进空饰品槽。
-	/// 不修改任何兼容性判断，因此拖拽卸下、普通装备流程都不受影响；
-	/// 同时限制最多两个翅膀，避免出现三个翅膀。
+	/// 只特殊处理祀岁翼的右键装备：
+	/// 右键祀岁翼时直接放进空饰品槽，不受“已有翅膀”影响。
+	/// 其他饰品与翅膀完全走原版右键逻辑，不做任何干预。
 	/// </summary>
 	public class RightClickEquipSystem : ModSystem
 	{
@@ -75,17 +74,14 @@ namespace EndfieldWings.Common.Systems
 				return false;
 			}
 
+			// 只特殊处理祀岁翼；其他饰品和翅膀完全走原版右键逻辑
 			int siType = ModContent.ItemType<Content.Items.Accessories.SiWings>();
-			bool itemIsSi = item.type == siType;
-			bool itemIsWing = item.wingSlot > 0;
-			bool hasSi = HasSiWings(player);
-
-			if (!itemIsSi && !(itemIsWing && hasSi)) {
+			if (item.type != siType) {
 				return false;
 			}
 
-			// 最多两个翅膀：祀岁翼 + 一个其他翅膀
-			if (CountWings(player) >= 2) {
+			// 已经戴着祀岁翼时不再处理，交给原版（避免重复佩戴）
+			if (HasSiWings(player)) {
 				return false;
 			}
 
@@ -121,20 +117,6 @@ namespace EndfieldWings.Common.Systems
 			}
 
 			return -1;
-		}
-
-		private static int CountWings(Player player)
-		{
-			int count = 0;
-			int last = Math.Min(10, player.armor.Length);
-			for (int i = 3; i < last; i++) {
-				Item item = player.armor[i];
-				if (item != null && !item.IsAir && item.wingSlot > 0) {
-					count++;
-				}
-			}
-
-			return count;
 		}
 
 		private static bool HasSiWings(Player player)
