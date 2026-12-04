@@ -18,9 +18,12 @@ namespace EndfieldWings.Common.Systems
 		private delegate void RightClickHook(orig_RightClick orig, Item[] inv, int context, int slot);
 
 		private static Hook hook;
+		private static Mod mod;
 
 		public override void Load()
 		{
+			mod = Mod;
+
 			try {
 				MethodInfo method = typeof(ItemSlot).GetMethod("RightClick",
 					BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, null,
@@ -55,8 +58,15 @@ namespace EndfieldWings.Common.Systems
 		{
 			Player player = Main.LocalPlayer;
 
+			// 只在真正的右键释放帧介入，避免其他界面/模组在悬停等时机误调用
+			if (!Main.mouseRightRelease) {
+				orig(inv, context, slot);
+				return;
+			}
+
 			if (player != null && player.active && inv == player.inventory
 				&& TryCustomEquip(player, inv, slot)) {
+				mod?.Logger.Info($"RightClickEquipSystem: equipped SiWings (context={context}, slot={slot})");
 				return;
 			}
 
