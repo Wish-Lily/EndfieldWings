@@ -153,8 +153,16 @@ namespace EndfieldWings.Common.Players
 			}
 
 			bool up = p.controlJump || p.controlUp;
+			bool hover = p.controlJump && p.controlDown;
 
 			UpdateAxis(ref p.velocity.X, p.controlLeft, p.controlRight);
+
+			if (hover) {
+				// 跳跃 + ↓：类似原版光之女皇翅膀的悬停，垂直速度直接归零
+				p.velocity.Y = 0f;
+				return;
+			}
+
 			UpdateAxis(ref p.velocity.Y, up, p.controlDown);
 		}
 
