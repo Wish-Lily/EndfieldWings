@@ -21,10 +21,9 @@ namespace EndfieldWings.Common.Players
 
 		private const int DoubleTapWindow = 15;
 
-		// 巡航
-		private const float CruiseAscendAccel = 0.45f;
-		private const float CruiseMaxAscent = 9f;
-		private const float CruiseMaxDescent = 6.5f;
+		// 巡航：四个方向共用同一套加速度/最大速度/惯性
+		private const float CruiseAccel = 0.5f;
+		private const float CruiseMaxSpeed = 9f;
 
 		// 悬浮
 		public const float HoverAscendSpeed = 6.5f;
@@ -146,22 +145,35 @@ namespace EndfieldWings.Common.Players
 			}
 		}
 
-		/// <summary>巡航：空中无重力悬停，跳跃上升、↓ 下降。</summary>
+		/// <summary>巡航：空中无重力，四方向加速度/速度/惯性一致。</summary>
 		private void UpdateCruiseFlight(Player p)
 		{
 			if (IsStanding(p)) {
 				return;
 			}
 
-			if (p.controlJump) {
-				p.velocity.Y = MathHelper.Max(p.velocity.Y - CruiseAscendAccel, -CruiseMaxAscent);
+			bool up = p.controlJump || p.controlUp;
+
+			UpdateAxis(ref p.velocity.X, p.controlLeft, p.controlRight);
+			UpdateAxis(ref p.velocity.Y, up, p.controlDown);
+		}
+
+		/// <summary>同一套加速与减速：有输入时加速，无输入时以同样速率回到 0。</summary>
+		private static void UpdateAxis(ref float velocity, bool negative, bool positive)
+		{
+			int direction = (positive ? 1 : 0) - (negative ? 1 : 0);
+
+			if (direction != 0) {
+				velocity = MathHelper.Clamp(velocity + direction * CruiseAccel,
+					-CruiseMaxSpeed, CruiseMaxSpeed);
+				return;
 			}
-			else if (p.controlDown) {
-				p.velocity.Y = MathHelper.Min(p.velocity.Y + CruiseAscendAccel, CruiseMaxDescent);
+
+			if (velocity > 0f) {
+				velocity = MathHelper.Max(0f, velocity - CruiseAccel);
 			}
-			else {
-				// 不按上下：抵消重力，停在原地
-				p.velocity.Y = 0f;
+			else if (velocity < 0f) {
+				velocity = MathHelper.Min(0f, velocity + CruiseAccel);
 			}
 		}
 
