@@ -21,7 +21,8 @@ namespace EndfieldWings.Common.Players
 		private const float MaxAscent = 7f;
 
 		// 悬停
-		private const float HoverVerticalDecay = 0.828f;
+		private const float HoverVerticalDecay = 0.8f;
+		private const float HoverTinyFall = 0.00001f;
 		private const float HoverHorizontalMultiplier = 1.5f;
 
 		// 水平
@@ -72,8 +73,21 @@ namespace EndfieldWings.Common.Players
 
 		public override void PostUpdateEquips()
 		{
-			// 有其它翅膀时，飞行交给原版翅膀，祀岁翼只保留属性加成
-			SiWingsFlightActive = WingsEquipped && !HasOtherWing();
+			SiWingsFlightActive = false;
+
+			if (!WingsEquipped) {
+				return;
+			}
+
+			// 有其它翅膀时：飞行交给原版翅膀，但把翅膀能量补满，实现无限飞行
+			// （与原版翱翔之证同样的做法：每帧把 wingTime 回满）
+			if (HasOtherWing()) {
+				Player.wingTimeMax = 999999;
+				Player.wingTime = Player.wingTimeMax;
+				return;
+			}
+
+			SiWingsFlightActive = true;
 		}
 
 		private bool HasOtherWing()
@@ -118,11 +132,14 @@ namespace EndfieldWings.Common.Players
 
 			// 垂直
 			if (Hovering) {
-				// 原版重力会在本方法之后再加一次，这里先扣掉，保证悬停时净垂直速度为 0
-				p.velocity.Y = p.velocity.Y * HoverVerticalDecay - p.gravity;
-				if (System.Math.Abs(p.velocity.Y + p.gravity) < 0.1f) {
-					p.velocity.Y = -p.gravity;
+				// 与原版双足翼龙之翼一致：速度按系数衰减，再保留一个极小的下落速度
+				// 这样姿态仍然是下落/飞行，而不是站立；位移小到可以忽略
+				p.velocity.Y *= HoverVerticalDecay;
+				if (p.velocity.Y > -2f && p.velocity.Y < 1f) {
+					p.velocity.Y = HoverTinyFall;
 				}
+
+				p.gravity = 0f;
 			}
 			else if (jump) {
 				p.velocity.Y = MathHelper.Max(p.velocity.Y - AscendAccel, -MaxAscent);
