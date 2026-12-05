@@ -13,9 +13,6 @@ namespace EndfieldWings
 		/// <summary>打开 / 关闭画卷空间（默认 U）。</summary>
 		public static ModKeybind ScrollKey { get; private set; }
 
-		public static string ModeCruiseKey { get; private set; }
-		public static string ModeHoverKey { get; private set; }
-
 		/// <summary>主题音乐槽位（0 表示不可用）。</summary>
 		public static int ThemeMusicSlot { get; private set; }
 
@@ -35,8 +32,6 @@ namespace EndfieldWings
 			// 关键文本在代码里注册默认值：即使 hjson 没打进包也能显示
 			Language.GetOrRegister($"Mods.{Name}.Keybinds.AuthorityWheel.DisplayName", () => "权能轮盘");
 			Language.GetOrRegister($"Mods.{Name}.Keybinds.ScrollSpace.DisplayName", () => "画卷空间");
-			Language.GetOrRegister($"Mods.{Name}.Messages.ModeCruise", () => "祀岁翼 · 巡航模式");
-			Language.GetOrRegister($"Mods.{Name}.Messages.ModeHover", () => "祀岁翼 · 悬浮模式");
 
 			// 配置界面文字由 [Label]/[Tooltip] 属性提供，不再依赖 hjson
 
@@ -52,17 +47,12 @@ namespace EndfieldWings
 			foreach ((string key, string name) in itemNames) {
 				Language.GetOrRegister($"Mods.{Name}.Items.{key}.DisplayName", () => name);
 			}
-
-			ModeCruiseKey = $"Mods.{Name}.Messages.ModeCruise";
-			ModeHoverKey = $"Mods.{Name}.Messages.ModeHover";
 		}
 
 		public override void Unload()
 		{
 			WheelKey = null;
 			ScrollKey = null;
-			ModeCruiseKey = null;
-			ModeHoverKey = null;
 			ThemeMusicSlot = 0;
 		}
 	}
