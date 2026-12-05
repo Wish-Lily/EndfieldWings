@@ -118,9 +118,10 @@ namespace EndfieldWings.Common.Players
 
 			// 垂直
 			if (Hovering) {
-				p.velocity.Y *= HoverVerticalDecay;
-				if (System.Math.Abs(p.velocity.Y) < 0.1f) {
-					p.velocity.Y = 0f;
+				// 原版重力会在本方法之后再加一次，这里先扣掉，保证悬停时净垂直速度为 0
+				p.velocity.Y = p.velocity.Y * HoverVerticalDecay - p.gravity;
+				if (System.Math.Abs(p.velocity.Y + p.gravity) < 0.1f) {
+					p.velocity.Y = -p.gravity;
 				}
 			}
 			else if (jump) {
