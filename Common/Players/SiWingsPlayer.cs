@@ -24,6 +24,7 @@ namespace EndfieldWings.Common.Players
 		// 巡航
 		private const float CruiseAscendAccel = 0.45f;
 		private const float CruiseMaxAscent = 9f;
+		private const float CruiseMaxDescent = 6.5f;
 
 		// 悬浮
 		public const float HoverAscendSpeed = 6.5f;
@@ -145,23 +146,23 @@ namespace EndfieldWings.Common.Players
 			}
 		}
 
-		/// <summary>巡航：按住跳跃持续上升，跳跃 + ↓ 悬停。</summary>
+		/// <summary>巡航：空中无重力悬停，跳跃上升、↓ 下降。</summary>
 		private void UpdateCruiseFlight(Player p)
 		{
 			if (IsStanding(p)) {
 				return;
 			}
 
-			if (!p.controlJump) {
-				return;
+			if (p.controlJump) {
+				p.velocity.Y = MathHelper.Max(p.velocity.Y - CruiseAscendAccel, -CruiseMaxAscent);
 			}
-
-			if (p.controlDown) {
+			else if (p.controlDown) {
+				p.velocity.Y = MathHelper.Min(p.velocity.Y + CruiseAscendAccel, CruiseMaxDescent);
+			}
+			else {
+				// 不按上下：抵消重力，停在原地
 				p.velocity.Y = 0f;
-				return;
 			}
-
-			p.velocity.Y = MathHelper.Max(p.velocity.Y - CruiseAscendAccel, -CruiseMaxAscent);
 		}
 
 		/// <summary>悬浮：上下左右即时响应。</summary>
