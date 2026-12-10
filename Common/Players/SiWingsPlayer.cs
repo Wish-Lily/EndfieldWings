@@ -46,6 +46,9 @@ namespace EndfieldWings.Common.Players
 		/// <summary>是否处于悬停状态。</summary>
 		public bool Hovering;
 
+		private float hoverY;
+		private bool wasHovering;
+
 		/// <summary>合并 HUD 的位置（-1 表示默认位置）。</summary>
 		public float HudX = -1f;
 		public float HudY = -1f;
@@ -92,6 +95,11 @@ namespace EndfieldWings.Common.Players
 			}
 
 			SiWingsFlightActive = true;
+
+			// 下坠时抬高原版下落上限（默认 10 px/tick ≈ 51 mph）
+			if (Player.controlDown && !Player.controlJump) {
+				Player.maxFallSpeed = MathHelper.Max(Player.maxFallSpeed, MaxFall);
+			}
 		}
 
 		private bool HasOtherWing()
@@ -117,27 +125,40 @@ namespace EndfieldWings.Common.Players
 
 			if (!SiWingsFlightActive || p.mount.Active || p.dead) {
 				Hovering = false;
+				wasHovering = false;
 				return;
 			}
 
 			UpdateFlight(p);
 		}
 
+		/// <summary>悬停期间锁住高度，避免原版重力造成的缓慢漂移。</summary>
+		public override void PostUpdate()
+		{
+			if (Hovering && SiWingsFlightActive && !Player.dead) {
+				Player.position.Y = hoverY;
+				Player.velocity.Y = HoverTinyFall;
+			}
+		}
+
 		private void UpdateFlight(Player p)
 		{
 			if (IsStanding(p)) {
 				Hovering = false;
+				wasHovering = false;
 				return;
 			}
 
 			bool jump = p.controlJump;
 			bool down = p.controlDown;
-			Hovering = jump && down;
+			bool nowHover = jump && down;
 
-			// 只在按住 ↓ 时抬高下落上限，避免影响正常自由落体
-			if (down) {
-				p.maxFallSpeed = MathHelper.Max(p.maxFallSpeed, MaxFall);
+			if (nowHover && !wasHovering) {
+				hoverY = p.position.Y;
 			}
+
+			wasHovering = nowHover;
+			Hovering = nowHover;
 
 			// 垂直
 			if (Hovering) {
