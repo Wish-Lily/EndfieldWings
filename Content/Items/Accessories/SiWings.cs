@@ -43,9 +43,10 @@ namespace EndfieldWings.Content.Items.Accessories
 			wings.WingsVisible = !hideVisual;
 
 			// ===== 数值加成 =====
-			player.GetDamage(DamageClass.Generic) += 0.08f; // 全伤害 +8%
-			player.GetCritChance(DamageClass.Generic) += 5f; // 暴击率 +5%
-			player.endurance += 0.02f;                       // 伤害减免 +2%
+			player.statDefense += 52;                        // 防御力 +52
+			player.GetDamage(DamageClass.Generic) += 0.40f;  // 全伤害 +40%
+			player.GetCritChance(DamageClass.Generic) += 20f; // 暴击率 +20%
+			player.endurance += 0.10f;                       // 伤害减免 +10%
 		}
 	}
 }

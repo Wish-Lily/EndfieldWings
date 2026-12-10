@@ -16,18 +16,22 @@ namespace EndfieldWings.Common.Players
 	/// </summary>
 	public class SiWingsPlayer : ModPlayer
 	{
-		// 上升
+		// 上升：126 mph ≈ 24.64 px/tick
 		private const float AscendAccel = 0.5f;
-		private const float MaxAscent = 7f;
+		private const float MaxAscent = 24.64f;
+
+		// 下坠：81 mph ≈ 15.84 px/tick
+		private const float FallAccel = 0.5f;
+		private const float MaxFall = 15.84f;
 
 		// 悬停
 		private const float HoverVerticalDecay = 0.8f;
 		private const float HoverTinyFall = 0.00001f;
 		private const float HoverHorizontalMultiplier = 1.5f;
 
-		// 水平
+		// 水平：103 mph ≈ 20.14 px/tick
 		private const float HorizontalAccel = 0.5f;
-		private const float HorizontalMax = 8f;
+		private const float HorizontalMax = 20.14f;
 		private const float HorizontalDecay = 0.5f;
 
 		/// <summary>本帧是否装备了祀岁翼。</summary>
@@ -144,7 +148,10 @@ namespace EndfieldWings.Common.Players
 			else if (jump) {
 				p.velocity.Y = MathHelper.Max(p.velocity.Y - AscendAccel, -MaxAscent);
 			}
-			// 不按跳跃：交给原版重力
+			else if (down) {
+				p.velocity.Y = MathHelper.Min(p.velocity.Y + FallAccel, MaxFall);
+			}
+			// 不按上下：交给原版重力
 
 			// 水平
 			float max = HorizontalMax * (Hovering ? HoverHorizontalMultiplier : 1f);
