@@ -16,7 +16,7 @@ namespace EndfieldWings.Common.Players
 	/// </summary>
 	public class SiWingsPlayer : ModPlayer
 	{
-		// 上升：126 mph ≈ 24.64 px/tick
+		// 天界星盘：垂直加速度 153 mph/s ≈ 0.5 px/tick²
 		private const float AscendAccel = 0.5f;
 		private const float MaxAscent = 24.64f;
 
@@ -29,10 +29,11 @@ namespace EndfieldWings.Common.Players
 		private const float HoverTinyFall = 0.00001f;
 		private const float HoverHorizontalMultiplier = 1.5f;
 
-		// 水平：103 mph ≈ 20.14 px/tick
-		private const float HorizontalAccel = 0.5f;
+		// 水平：天界星盘 16× 基础加速度（0.08 × 16 = 1.28），悬停 4.5×（0.36）
+		private const float HorizontalAccel = 1.28f;
+		private const float HorizontalAccelHover = 0.36f;
 		private const float HorizontalMax = 20.14f;
-		private const float HorizontalDecay = 0.5f;
+		private const float HorizontalDecay = 1.28f;
 
 		/// <summary>本帧是否装备了祀岁翼。</summary>
 		public bool WingsEquipped;
@@ -181,9 +182,10 @@ namespace EndfieldWings.Common.Players
 
 			// 水平
 			float max = HorizontalMax * (Hovering ? HoverHorizontalMultiplier : 1f);
+			float accel = Hovering ? HorizontalAccelHover : HorizontalAccel;
 			if (p.controlLeft || p.controlRight) {
 				float direction = p.controlRight ? 1f : -1f;
-				p.velocity.X = MathHelper.Clamp(p.velocity.X + direction * HorizontalAccel, -max, max);
+				p.velocity.X = MathHelper.Clamp(p.velocity.X + direction * accel, -max, max);
 			}
 			else if (p.velocity.X > 0f) {
 				p.velocity.X = MathHelper.Max(0f, p.velocity.X - HorizontalDecay);
