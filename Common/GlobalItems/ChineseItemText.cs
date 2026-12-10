@@ -94,6 +94,16 @@ namespace EndfieldWings.Common.GlobalItems
 				"每秒回复自身 0.5% 最大生命值",
 				"十二权能物之一 · 亥时"
 			}),
+			[typeof(Content.Items.Accessories.SuiXingTianshi)] = ("岁醒天时", new[] {
+				"解锁十二时辰轮盘",
+				"HUD 显示当前 / 下一时辰与十二格刻度",
+				"按时辰轮转获得常驻被动：",
+				"子 近战 +8% · 丑 暴击 +5% · 寅 移速 +8%",
+				"卯 负面时间 -20% · 辰 魔法 +8% · 巳 生命再生 +1",
+				"午 金币 +10% · 未 放置速度 +20% · 申 防御 +4",
+				"酉 药水效果 +15% · 戌 召唤 +10% · 亥 饱腹时间 +50%",
+				"「岁时」Boss 掉落（Boss 尚未实现）"
+			}),
 			[typeof(Content.Items.Test.TestMeleeBoost)] = ("测试·近战增幅", new[] {
 				"近战伤害 +100%",
 				"测试用（工作台：1 木材）"

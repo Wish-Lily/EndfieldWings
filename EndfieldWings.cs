@@ -41,7 +41,7 @@ namespace EndfieldWings
 				("YinShiPot", "寅诗壶"), ("MaoLvBell", "卯律钟"), ("ChenWenBook", "辰文书"),
 				("SiNongStake", "巳农桩"), ("WuShangShuttle", "午商梭"), ("WeiJianRuler", "未建尺"),
 				("ShenZhuWheel", "申铸轮"), ("YouLiaoScale", "酉疗秤"), ("XuHuiScroll", "戌绘卷"),
-				("HaiShiStove", "亥食灶")
+				("HaiShiStove", "亥食灶"), ("SuiXingTianshi", "岁醒天时")
 			};
 
 			foreach ((string key, string name) in itemNames) {

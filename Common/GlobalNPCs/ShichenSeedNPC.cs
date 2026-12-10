@@ -1,6 +1,8 @@
+using System;
 using EndfieldWings.Common.Players;
 using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -21,6 +23,51 @@ namespace EndfieldWings.Common.GlobalNPCs
 		public int SeedOwner = -1;
 
 		public override bool InstancePerEntity => true;
+
+		/// <summary>午时：金币掉落 +10%（按 NPC 的铜币价值补发）。</summary>
+		public override void OnKill(NPC npc)
+		{
+			if (npc.value <= 0f || npc.friendly) {
+				return;
+			}
+
+			int who = npc.lastInteraction;
+			if (who < 0 || who >= Main.maxPlayers) {
+				return;
+			}
+
+			Player player = Main.player[who];
+			if (!player.active || player.dead) {
+				return;
+			}
+
+			ShichenWheelPlayer wheel = player.GetModPlayer<ShichenWheelPlayer>();
+			if (!wheel.WheelActive || wheel.CurrentIndex != 6) {
+				return;
+			}
+
+			long extra = (long)(npc.value * 0.1f);
+			if (extra <= 0) {
+				return;
+			}
+
+			DropCoins(npc, extra);
+		}
+
+		private static void DropCoins(NPC npc, long value)
+		{
+			int[] coins = { ItemID.PlatinumCoin, ItemID.GoldCoin, ItemID.SilverCoin, ItemID.CopperCoin };
+			long[] denom = { 1000000L, 10000L, 100L, 1L };
+			for (int i = 0; i < coins.Length; i++) {
+				long count = value / denom[i];
+				value %= denom[i];
+				while (count > 0) {
+					int give = (int)Math.Min(count, 999L);
+					Item.NewItem(npc.GetSource_Loot(), npc.Hitbox, coins[i], give);
+					count -= give;
+				}
+			}
+		}
 
 		public override void PostAI(NPC npc)
 		{

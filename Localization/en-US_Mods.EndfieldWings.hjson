@@ -5,25 +5,20 @@ Mods: {
 				DisplayName: Si-Sui Wings
 				Tooltip: '''
 					Unlimited flight
-					Double-tap jump in midair to switch Cruise / Hover
-
-					Cruise
-					· Hold jump to accelerate upward
-					· Jump + DOWN to hover
-					· Horizontal movement keeps momentum
-
-					Hover
-					· Stays in place; releasing keys stops instantly
-					· Instant direction change, no inertia
-					· Hold UP / DOWN to rise or descend
+					· Ascent 126 mph, fall 81 mph, horizontal 103 mph
+					Hold jump to ascend, hold DOWN to fall faster
+					Jump + DOWN: hover (vertical speed decays fast)
+					Hover raises horizontal speed and acceleration
+					Horizontal movement has acceleration and inertia
 
 					Bonuses
-					· +8% all damage
-					· +5% critical chance
-					· +2% damage reduction
+					· +52 defense
+					· +40% all damage
+					· +20% critical chance
+					· +10% damage reduction
 
 					Can be equipped alongside other wings
-					When another wing is equipped, flight is handled by that wing
+					When another wing is equipped, that wing also gets unlimited flight
 					This accessory keeps only its stat bonuses
 
 					Press O to open the authority wheel
@@ -131,6 +126,19 @@ Mods: {
 					"Inscribe: eleven scrolls bloom; those who enter shall praise every charm."
 					'''
 			}
+			SuiXingTianshi: {
+				DisplayName: Sui-Xing Tianshi
+				Tooltip: '''
+					Unlocks the Twelve-Shichen Wheel
+					HUD shows the current / next hour and the 12-cell dial
+					Grants a passive bonus that rotates with the hour:
+					Zi melee +8% · Chou crit +5% · Yin move speed +8%
+					Mao debuff duration -20% · Chen magic +8% · Si life regen +1
+					Wu coin drops +10% · Wei placement speed +20% · Shen defense +4
+					You potion effect +15% · Xu summon +10% · Hai well-fed +50%
+					Dropped by the Sui Boss (not implemented yet)
+					'''
+			}
 			TestMeleeBoost: {
 				DisplayName: Test · Melee Boost
 				Tooltip: '''
@@ -171,6 +179,9 @@ Mods: {
 			AuthorityWheel: {
 				DisplayName: Authority Wheel (O)
 			}
+			ScrollSpace: {
+				DisplayName: Scroll Space (U)
+			}
 		}
 		Messages: {
 			ModeCruise: Si-Sui Wings · Cruise Mode
@@ -179,13 +190,17 @@ Mods: {
 		Configs: {
 			WingsClientConfig: {
 				DisplayName: Si-Sui Wings
-				ShowHud: {
+				HudVisible: {
 					Label: Show merged HUD
 					Tooltip: Hide the authority / shichen panel at the top right
 				}
-				AllowHudDrag: {
+				HudDraggable: {
 					Label: Allow right-drag HUD
 					Tooltip: When off, the HUD stays where it is
+				}
+				UseMenuTakeover: {
+					Label: Menu takeover (experimental)
+					Tooltip: Draw the title screen background and left-side buttons; turn off if unstable
 				}
 			}
 		}
