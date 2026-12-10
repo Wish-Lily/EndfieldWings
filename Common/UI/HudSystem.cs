@@ -192,8 +192,8 @@ namespace EndfieldWings.Common.UI
 					new Vector2(rect.X + 60, rect.Y + 50), new Color(170, 195, 220), 0.68f);
 			}
 			else {
-				Utils.DrawBorderString(spriteBatch, "岁时：未激活（需 岁醒天时）",
-					new Vector2(rect.X + 60, rect.Y + 33), new Color(150, 150, 160), 0.68f);
+				Utils.DrawBorderString(spriteBatch, "岁时：未激活（岁醒天时）",
+					new Vector2(rect.X + 60, rect.Y + 33), new Color(150, 150, 160), 0.62f);
 			}
 
 			DrawWheelStrip(spriteBatch, pixel, rect, index);
