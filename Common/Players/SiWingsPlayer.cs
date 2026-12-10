@@ -134,6 +134,11 @@ namespace EndfieldWings.Common.Players
 			bool down = p.controlDown;
 			Hovering = jump && down;
 
+			// 只在按住 ↓ 时抬高下落上限，避免影响正常自由落体
+			if (down) {
+				p.maxFallSpeed = MathHelper.Max(p.maxFallSpeed, MaxFall);
+			}
+
 			// 垂直
 			if (Hovering) {
 				// 与原版双足翼龙之翼一致：速度按系数衰减，再保留一个极小的下落速度
